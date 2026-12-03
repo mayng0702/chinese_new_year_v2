@@ -5,12 +5,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Phonics Land 喜慶學習樂園</title>
-  <!-- 載入 Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- 載入 Google Fonts (Inter + Noto Sans TC) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
   
   <script>
     tailwind.config = {
@@ -18,14 +16,15 @@
         extend: {
           colors: {
             'laisee-red': '#E60012',      // 底色 - 利是紅
-            'laisee-dark': '#B8000E',     // 深紅（用於邊框或按壓效果）
-            'bright-gold': '#FFD700',     // 大字 - 金色（只用於紅底上）
-            'deep-gold': '#C9A227',       // 遊戲名 - 深金色（只用於白卡上）
-            'card-white': '#FFFDF5',      // 卡片底 - 暖白
+            'laisee-deep': '#B8000E',     // 深紅陰影
+            'bright-gold': '#FFD700',     // 大字 - 金色
+            'deep-gold': '#C9A227',       // 遊戲名 - 深金色（白卡上）
+            'card-white': '#FFFDF5',      // 卡片底 - 白色
             'card-gray': '#666666',       // 卡入面細字 - 灰色
           },
           fontFamily: {
-            sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+            display: ['"Fredoka"', '"Noto Sans TC"', 'sans-serif'],
+            sans: ['"Noto Sans TC"', '"Fredoka"', 'sans-serif'],
           }
         }
       }
@@ -33,835 +32,826 @@
   </script>
 
   <style>
-    /* 全站底色強制為利是紅 */
     body {
       background-color: #E60012;
       color: #FFD700;
+      font-family: 'Noto Sans TC', 'Fredoka', sans-serif;
       -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
     }
 
-    /* 細微金色喜慶紋理背景 */
-    .festive-pattern {
-      background-image: radial-gradient(rgba(255, 215, 0, 0.14) 1.5px, transparent 1.5px),
-                        radial-gradient(rgba(255, 215, 0, 0.08) 1.5px, #E60012 1.5px);
-      background-size: 32px 32px;
-      background-position: 0 0, 16px 16px;
+    /* 喜慶中式雲紋與銅錢暗花背景 */
+    .festive-bg {
+      background-color: #E60012;
+      background-image: 
+        radial-gradient(circle at 20% 15%, rgba(255, 215, 0, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 30%, rgba(255, 215, 0, 0.12) 0%, transparent 40%),
+        radial-gradient(rgba(255, 215, 0, 0.12) 1.5px, transparent 1.5px);
+      background-size: 100% 100%, 100% 100%, 28px 28px;
     }
 
-    /* 卡片立體陰影與過渡 */
-    .festive-card {
-      background-color: #FFFDF5;
-      border: 2px solid rgba(255, 215, 0, 0.5);
-      box-shadow: 0 10px 25px -5px rgba(120, 0, 10, 0.45);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .festive-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px -5px rgba(100, 0, 8, 0.55);
-    }
-
-    /* 金色按鈕立體感 */
-    .btn-gold {
-      background: linear-gradient(180deg, #FFE44D 0%, #FFD700 50%, #E6B800 100%);
-      color: #8A000A;
-      box-shadow: 0 4px 0 #996B00, 0 6px 12px rgba(0,0,0,0.25);
-      transition: all 0.15s ease;
-    }
-    .btn-gold:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #996B00, 0 2px 6px rgba(0,0,0,0.25);
-    }
-
-    /* 紅底白卡按鈕 */
-    .btn-red-action {
-      background: linear-gradient(180deg, #FF1A2B 0%, #E60012 100%);
+    /* 參考圖立體金色標題字效 */
+    .gold-3d-title {
       color: #FFD700;
-      box-shadow: 0 4px 0 #99000C;
-      transition: all 0.15s ease;
-    }
-    .btn-red-action:active {
-      transform: translateY(3px);
-      box-shadow: 0 1px 0 #99000C;
+      text-shadow: 
+        0 3px 0 #B36B00,
+        0 6px 12px rgba(100, 0, 0, 0.45);
     }
 
-    /* 隱藏捲軸但保留功能 */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+    /* 參考圖金色積分膠囊與橫幅 */
+    .gold-banner-box {
+      background: linear-gradient(180deg, #FFE866 0%, #FFD026 48%, #E5A910 100%);
+      border: 3px solid #FFF2A6;
+      box-shadow: 
+        0 6px 0 #9E5E00,
+        0 12px 20px rgba(110, 0, 8, 0.45),
+        inset 0 2px 4px rgba(255, 255, 255, 0.7);
     }
 
-    @keyframes popIn {
-      0% { transform: scale(0.92); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
+    /* 參考圖：暖白圓角大卡片 + 細金內框 */
+    .game-white-card {
+      background-color: #FFFDF5;
+      border-radius: 26px;
+      border: 2px solid #F7E7B4;
+      box-shadow: 
+        0 6px 0 #C7B282,
+        0 12px 22px rgba(115, 0, 10, 0.4);
+      position: relative;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .animate-pop {
-      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    .game-white-card::after {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(201, 162, 39, 0.28);
+      pointer-events: none;
+    }
+    .game-white-card:active {
+      transform: scale(0.96) translateY(3px);
+      box-shadow: 0 2px 0 #C7B282, 0 6px 12px rgba(115, 0, 10, 0.4);
+    }
+
+    /* 參考圖：VIP 黃金徽章 */
+    .vip-ribbon-badge {
+      background: linear-gradient(180deg, #FFE45E 0%, #D99B16 100%);
+      border: 2px solid #FFF7C2;
+      box-shadow: 0 4px 8px rgba(120, 60, 0, 0.35);
+    }
+
+    /* 參考圖：底部懸浮白色圓角導覽列 */
+    .floating-bottom-nav {
+      background-color: #FFFDF5;
+      border: 2.5px solid #F5DFA0;
+      box-shadow: 0 10px 28px rgba(90, 0, 8, 0.55);
+    }
+
+    /* 進度條發光 */
+    .gold-progress-fill {
+      background: linear-gradient(90deg, #D98A00 0%, #FFF078 65%, #FFFFFF 100%);
+      box-shadow: 0 0 10px rgba(255, 240, 120, 0.9);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    @keyframes popScale {
+      0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-view {
+      animation: popScale 0.25s ease-out forwards;
     }
   </style>
 </head>
-<body class="min-h-screen festive-pattern pb-24 md:pb-12 selection:bg-bright-gold selection:text-laisee-red">
+<body class="min-h-screen festive-bg pb-28 select-none">
 
-  <!-- 頂部導覽列 (紅底 + 金大字) -->
-  <header class="sticky top-0 z-40 bg-laisee-red/95 backdrop-blur-md border-b-2 border-bright-gold/30 shadow-lg">
-    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
-      <!-- 品牌 Logo 與大字 Title -->
-      <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left group focus:outline-none">
-        <div class="w-10 h-10 rounded-2xl bg-bright-gold flex items-center justify-center shadow-md border-2 border-white/60 group-hover:rotate-6 transition-transform">
-          <span class="text-laisee-red font-black text-xl">福</span>
-        </div>
-        <div>
-          <h1 class="text-bright-gold font-black text-xl sm:text-2xl tracking-tight leading-none drop-shadow">
-            Phonics Land
-          </h1>
-          <p class="text-bright-gold/90 text-xs font-medium mt-0.5">喜慶英語拼音學習樂園</p>
-        </div>
-      </button>
+  <!-- 頂部喜慶掛飾 SVG（燈籠與梅花） -->
+  <div class="pointer-events-none fixed top-0 inset-x-0 z-10 max-w-md mx-auto flex justify-between px-2">
+    <!-- 左側紅金燈籠 -->
+    <svg class="w-14 h-24 opacity-95 drop-shadow-md" viewBox="0 0 60 110" fill="none">
+      <line x1="25" y1="0" x2="25" y2="22" stroke="#FFD700" stroke-width="2"/>
+      <rect x="18" y="20" width="14" height="5" rx="2" fill="#FFD700"/>
+      <ellipse cx="25" cy="44" rx="16" ry="20" fill="url(#lanternGrad)" stroke="#FFD700" stroke-width="1.5"/>
+      <ellipse cx="25" cy="44" rx="8" ry="20" stroke="#FFD700" stroke-width="1" stroke-opacity="0.6"/>
+      <rect x="18" y="63" width="14" height="5" rx="2" fill="#FFD700"/>
+      <line x1="25" y1="68" x2="25" y2="88" stroke="#FFD700" stroke-width="2"/>
+      <defs>
+        <linearGradient id="lanternGrad" x1="9" y1="24" x2="41" y2="64" gradientUnits="userSpaceOnUse">
+          <stop stop-color="#FFE066"/>
+          <stop offset="1" stop-color="#D48800"/>
+        </linearGradient>
+      </defs>
+    </svg>
+    <!-- 右側梅花與燈籠 -->
+    <svg class="w-16 h-24 opacity-95 drop-shadow-md" viewBox="0 0 70 110" fill="none">
+      <path d="M70 12 Q45 22 25 18" stroke="#5C1A00" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="38" cy="18" r="5" fill="#FFB3C1"/>
+      <circle cx="38" cy="18" r="2" fill="#FFD700"/>
+      <circle cx="54" cy="14" r="6" fill="#FFCCD5"/>
+      <circle cx="54" cy="14" r="2.2" fill="#FFD700"/>
+      <line x1="48" y1="16" x2="48" y2="38" stroke="#FFD700" stroke-width="1.8"/>
+      <ellipse cx="48" cy="54" rx="12" ry="15" fill="#FFD026" stroke="#FFF2A6" stroke-width="1.5"/>
+      <line x1="48" y1="69" x2="48" y2="85" stroke="#FFD700" stroke-width="1.8"/>
+    </svg>
+  </div>
 
-      <!-- 桌面版導覽選單 (紅底金字) -->
-      <nav class="hidden md:flex items-center gap-2">
-        <button onclick="switchTab('home')" data-nav="home" class="nav-btn px-4 py-2 rounded-xl font-bold text-bright-gold hover:bg-white/10 transition">首頁 Home</button>
-        <button onclick="switchTab('games')" data-nav="games" class="nav-btn px-4 py-2 rounded-xl font-bold text-bright-gold hover:bg-white/10 transition">遊戲庫 Games</button>
-        <button onclick="switchTab('rewards')" data-nav="rewards" class="nav-btn px-4 py-2 rounded-xl font-bold text-bright-gold hover:bg-white/10 transition">兌換 Rewards</button>
-        <button onclick="switchTab('profile')" data-nav="profile" class="nav-btn px-4 py-2 rounded-xl font-bold text-bright-gold hover:bg-white/10 transition">會員 Profile</button>
-      </nav>
+  <!-- 主手機版面容器（居中模擬精緻 App 體驗，同時適配平板與桌面） -->
+  <main class="relative z-20 max-w-md mx-auto px-4 pt-5">
 
-      <!-- 右上角即時積分膠囊 (紅底金大字) -->
-      <button onclick="switchTab('profile')" class="flex items-center gap-2 bg-laisee-dark/80 border-2 border-bright-gold rounded-full px-3.5 py-1.5 shadow-inner hover:bg-laisee-dark transition">
-        <span class="text-base">🪙</span>
-        <span id="header-points" class="text-bright-gold font-black text-base sm:text-lg tracking-wide">880</span>
-        <span class="text-bright-gold/90 text-xs font-bold">分</span>
-      </button>
-    </div>
-  </header>
-
-  <!-- 主內容容器 -->
-  <main class="max-w-5xl mx-auto px-4 pt-6">
-
-    <!-- ==================== 1. HOME 頁面 ==================== -->
-    <section id="tab-home" class="tab-section space-y-6 animate-pop">
+    <!-- ==================== 1. HOME 分頁 (對照圖 1) ==================== -->
+    <section id="view-home" class="view-section space-y-4 animate-view">
       
-      <!-- 喜慶主視覺橫幅 (紅底 + 金大字) -->
-      <div class="relative rounded-3xl bg-gradient-to-br from-[#FF1E30] to-[#B8000E] border-2 border-bright-gold p-6 sm:p-8 shadow-2xl overflow-hidden">
-        <!-- 裝飾燈籠與金元寶 SVG -->
-        <div class="absolute -right-6 -top-6 opacity-20 pointer-events-none">
-          <svg width="180" height="180" viewBox="0 0 100 100" fill="#FFD700">
-            <circle cx="50" cy="50" r="45"/>
-            <rect x="32" y="32" width="36" height="36" fill="#E60012"/>
-          </svg>
-        </div>
+      <!-- 頂部大字 Title -->
+      <header class="text-center pt-1">
+        <h1 class="font-display font-bold text-[38px] leading-none tracking-tight gold-3d-title">
+          Phonics Land
+        </h1>
+        <p class="text-bright-gold/90 text-xs font-bold mt-1 tracking-wide">
+          喜慶學習樂園・點擊下載遊戲賺積分
+        </p>
+      </header>
 
-        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
-          <div class="space-y-3 max-w-xl">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-bright-gold/20 border border-bright-gold text-bright-gold text-xs font-bold">
-              🧧 邊學邊賺利是賞・點擊下載即儲分
-            </span>
-            <h2 class="text-bright-gold font-black text-3xl sm:text-4xl leading-tight drop-shadow">
-              玩轉 8 大拼音遊戲<br/>輕鬆賺取 <span class="underline decoration-wavy decoration-bright-gold/70">$200</span> 獎賞！
-            </h2>
-            <p class="text-bright-gold/95 text-sm sm:text-base font-medium leading-relaxed">
-              精選全球優質兒童 Phonics 學習 App，點擊前往官方商店下載試玩即賺積分，邀請好友齊齊玩仲有雙倍利是分！
-            </p>
-            <div class="pt-2 flex flex-wrap gap-3">
-              <button onclick="switchTab('games')" class="btn-gold px-6 py-3 rounded-2xl font-black text-base flex items-center gap-2">
-                <span>🎮 立即探索 8 大遊戲</span>
-              </button>
-              <button onclick="shareReferral()" class="px-5 py-3 rounded-2xl font-bold text-bright-gold border-2 border-bright-gold hover:bg-bright-gold/15 transition flex items-center gap-2">
-                <span>🧧 分享賺 +150 分</span>
-              </button>
-            </div>
-          </div>
+      <!-- 雙胞胎可愛小熊吉祥物插畫區 (SVG 精緻繪製，緊貼積分膠囊上方) -->
+      <div class="relative flex justify-center items-end pt-1 -mb-3 z-10">
+        <svg class="w-64 h-32 animate-float drop-shadow-lg" viewBox="0 0 260 130" fill="none">
+          <!-- 左側小熊 -->
+          <g transform="translate(22, 8)">
+            <!-- 耳朵 -->
+            <circle cx="24" cy="24" r="15" fill="#FFFDF8" stroke="#EADBC8" stroke-width="2"/>
+            <circle cx="24" cy="24" r="8" fill="#FFD6E0"/>
+            <circle cx="80" cy="24" r="15" fill="#FFFDF8" stroke="#EADBC8" stroke-width="2"/>
+            <circle cx="80" cy="24" r="8" fill="#FFD6E0"/>
+            <!-- 頭部 -->
+            <ellipse cx="52" cy="56" rx="40" ry="34" fill="#FFFDF8"/>
+            <!-- 粉色蝴蝶結 -->
+            <path d="M36 22 C28 14, 28 32, 36 25 L52 24 L36 22 Z" fill="#FF8FA3" stroke="#FFD700" stroke-width="1.5"/>
+            <path d="M68 22 C76 14, 76 32, 68 25 L52 24 L68 22 Z" fill="#FF8FA3" stroke="#FFD700" stroke-width="1.5"/>
+            <circle cx="52" cy="24" r="5" fill="#FF758F" stroke="#FFD700" stroke-width="1.5"/>
+            <!-- 眼睛與腮紅 -->
+            <circle cx="38" cy="54" r="5.5" fill="#2B1810"/>
+            <circle cx="36" cy="52" r="2" fill="#FFFFFF"/>
+            <circle cx="66" cy="54" r="5.5" fill="#2B1810"/>
+            <circle cx="64" cy="52" r="2" fill="#FFFFFF"/>
+            <ellipse cx="29" cy="64" rx="6" ry="3.5" fill="#FFB3C1" opacity="0.8"/>
+            <ellipse cx="75" cy="64" rx="6" ry="3.5" fill="#FFB3C1" opacity="0.8"/>
+            <!-- 嘴巴 -->
+            <path d="M47 64 Q52 72 57 64 Z" fill="#E63946"/>
+            <!-- 小手搭在膠囊上 -->
+            <ellipse cx="26" cy="96" rx="13" ry="9" fill="#FFFDF8" stroke="#EADBC8" stroke-width="1.5"/>
+            <ellipse cx="78" cy="96" rx="13" ry="9" fill="#FFFDF8" stroke="#EADBC8" stroke-width="1.5"/>
+          </g>
 
-          <!-- 右側積分速覽框 (紅底金大字) -->
-          <div class="bg-laisee-dark/70 border-2 border-bright-gold/80 rounded-2xl p-5 text-center min-w-[200px] backdrop-blur-sm">
-            <p class="text-bright-gold/90 text-xs font-bold uppercase tracking-wider">我的喜慶積分</p>
-            <div class="text-bright-gold font-black text-4xl sm:text-5xl my-1 drop-shadow" id="home-points-display">880</div>
-            <p class="text-bright-gold/80 text-xs mb-3">距離兌換 $200 現金券還差 <span id="points-needed" class="font-bold text-bright-gold">1120</span> 分</p>
-            <button onclick="switchTab('rewards')" class="w-full py-2 rounded-xl bg-bright-gold text-laisee-red font-black text-sm hover:brightness-105 transition">
-              前往兌換中心 →
-            </button>
-          </div>
-        </div>
+          <!-- 右側小熊 -->
+          <g transform="translate(132, 8)">
+            <circle cx="24" cy="24" r="15" fill="#FFFDF8" stroke="#EADBC8" stroke-width="2"/>
+            <circle cx="24" cy="24" r="8" fill="#FFD6E0"/>
+            <circle cx="80" cy="24" r="15" fill="#FFFDF8" stroke="#EADBC8" stroke-width="2"/>
+            <circle cx="80" cy="24" r="8" fill="#FFD6E0"/>
+            <ellipse cx="52" cy="56" rx="40" ry="34" fill="#FFFDF8"/>
+            <path d="M36 22 C28 14, 28 32, 36 25 L52 24 L36 22 Z" fill="#FF8FA3" stroke="#FFD700" stroke-width="1.5"/>
+            <path d="M68 22 C76 14, 76 32, 68 25 L52 24 L68 22 Z" fill="#FF8FA3" stroke="#FFD700" stroke-width="1.5"/>
+            <circle cx="52" cy="24" r="5" fill="#FF758F" stroke="#FFD700" stroke-width="1.5"/>
+            <circle cx="38" cy="54" r="5.5" fill="#2B1810"/>
+            <circle cx="36" cy="52" r="2" fill="#FFFFFF"/>
+            <circle cx="66" cy="54" r="5.5" fill="#2B1810"/>
+            <circle cx="64" cy="52" r="2" fill="#FFFFFF"/>
+            <ellipse cx="29" cy="64" rx="6" ry="3.5" fill="#FFB3C1" opacity="0.8"/>
+            <ellipse cx="75" cy="64" rx="6" ry="3.5" fill="#FFB3C1" opacity="0.8"/>
+            <path d="M47 64 Q52 72 57 64 Z" fill="#E63946"/>
+            <ellipse cx="26" cy="96" rx="13" ry="9" fill="#FFFDF8" stroke="#EADBC8" stroke-width="1.5"/>
+            <ellipse cx="78" cy="96" rx="13" ry="9" fill="#FFFDF8" stroke="#EADBC8" stroke-width="1.5"/>
+          </g>
+        </svg>
       </div>
 
-      <!-- 賺分三部曲 (白卡 + 深金色標題 + 灰色細字) -->
-      <div>
-        <h3 class="text-bright-gold font-black text-xl sm:text-2xl mb-4 flex items-center gap-2">
-          <span>✨ 會員儲分攻略</span>
-        </h3>
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- 步驟 1 -->
-          <div class="festive-card rounded-2xl p-5 flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-laisee-red text-bright-gold font-black text-xl flex items-center justify-center shrink-0 shadow">
-              1
-            </div>
-            <div>
-              <h4 class="text-deep-gold font-black text-lg">瀏覽精選學習網</h4>
-              <p class="text-card-gray text-sm mt-1 leading-relaxed">
-                在 Games 頁面挑選適合小朋友程度嘅拼音遊戲網站或 App 介紹。
-              </p>
-            </div>
+      <!-- 金色積分與 VIP Member 橫幅膠囊 (對照圖 1) -->
+      <div class="gold-banner-box rounded-full px-3.5 py-2.5 flex items-center justify-between gap-2 relative z-20">
+        <div class="flex items-center gap-2 pl-1">
+          <!-- 金幣圖示 -->
+          <div class="w-8 h-8 rounded-full bg-amber-400 border-2 border-yellow-100 shadow-inner flex items-center justify-center shrink-0">
+            <div class="w-3 h-3 border-2 border-amber-700 rounded-[2px]"></div>
           </div>
-
-          <!-- 步驟 2 -->
-          <div class="festive-card rounded-2xl p-5 flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-laisee-red text-bright-gold font-black text-xl flex items-center justify-center shrink-0 shadow">
-              2
-            </div>
-            <div>
-              <h4 class="text-deep-gold font-black text-lg">點擊下載連結儲分</h4>
-              <p class="text-card-gray text-sm mt-1 leading-relaxed">
-                透過本站專屬導流連結前往下載，每次有效點擊即賞 <strong class="text-deep-gold">+50 積分</strong>！
-              </p>
-            </div>
-          </div>
-
-          <!-- 步驟 3 -->
-          <div class="festive-card rounded-2xl p-5 flex items-start gap-4">
-            <div class="w-12 h-12 rounded-2xl bg-laisee-red text-bright-gold font-black text-xl flex items-center justify-center shrink-0 shadow">
-              3
-            </div>
-            <div>
-              <h4 class="text-deep-gold font-black text-lg">分享好友齊齊賞</h4>
-              <p class="text-card-gray text-sm mt-1 leading-relaxed">
-                複製專屬邀請連結分享俾家長群組，好友加入即賺 <strong class="text-deep-gold">+150 積分</strong>換大獎！
-              </p>
-            </div>
+          <div class="font-display font-bold text-[#4A2500] text-lg sm:text-xl tracking-tight">
+            <span id="home-points">1250</span> <span class="text-sm font-bold">points</span>
           </div>
         </div>
-      </div>
 
-      <!-- 熱門精選推薦 (白卡 + 深金色遊戲名 + 灰色細字) -->
-      <div>
-        <div class="flex items-center justify-between mb-4">
-          <h3 class="text-bright-gold font-black text-xl sm:text-2xl flex items-center gap-2">
-            <span>🔥 人氣導流推介</span>
-          </h3>
-          <button onclick="switchTab('games')" class="text-bright-gold font-bold text-sm underline hover:opacity-80">
-            查看全部 8 款 →
-          </button>
-        </div>
-        <div id="home-featured-games" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <!-- 由 JS 動態渲染首 2 款精選遊戲 -->
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ==================== 2. GAMES 頁面 (8 款遊戲介紹及下載導流) ==================== -->
-    <section id="tab-games" class="tab-section hidden space-y-6 animate-pop">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
-        <div>
-          <h2 class="text-bright-gold font-black text-2xl sm:text-3xl drop-shadow">🎮 8 大精選學習遊戲</h2>
-          <p class="text-bright-gold/90 text-sm mt-1">點擊下方卡片連結前往合作網站下載，每款可獲 <span class="font-bold underline">+50 喜慶積分</span>！</p>
-        </div>
-        <div class="inline-flex items-center gap-2 bg-laisee-dark/70 border border-bright-gold/50 rounded-xl px-3 py-1.5 self-start">
-          <span class="text-bright-gold text-xs font-bold">已點擊導流：<span id="clicked-count" class="text-sm font-black">0</span> / 8 款</span>
-        </div>
-      </div>
-
-      <!-- 8 個遊戲白卡網格 -->
-      <div id="games-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-4 sm:gap-5">
-        <!-- 由 JS 渲染 8 張白卡，遊戲名一律使用 #C9A227 深金色，介紹細字用 #666666 灰色 -->
-      </div>
-    </section>
-
-    <!-- ==================== 3. REWARDS 頁面 (獎賞兌換) ==================== -->
-    <section id="tab-rewards" class="tab-section hidden space-y-6 animate-pop">
-      <!-- 頂部大字積分看板 (紅底 + 金大字) -->
-      <div class="rounded-3xl bg-laisee-dark/80 border-2 border-bright-gold p-6 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
-        <div>
-          <span class="text-bright-gold/90 text-xs font-bold tracking-wider uppercase">喜慶獎賞兌換中心</span>
-          <h2 class="text-bright-gold font-black text-2xl sm:text-3xl mt-0.5">可用積分：<span id="rewards-points" class="text-4xl">880</span> 分</h2>
-          <p class="text-bright-gold/85 text-xs sm:text-sm mt-1">儲滿指定積分即可兌換最高 <span class="font-black text-lg">$200</span> 超市現金券及學習禮包！</p>
-        </div>
-        <button onclick="switchTab('games')" class="btn-gold px-5 py-3 rounded-2xl font-black text-sm shrink-0">
-          去賺更多積分 +
+        <!-- 右側 VIP Member 膠囊按鈕 -->
+        <button onclick="switchTab('profile')" class="flex items-center gap-1.5 bg-[#FFF9D6] border-2 border-[#D49400] rounded-full px-3 py-1 shadow-sm active:scale-95 transition">
+          <span class="text-xs">👑</span>
+          <span class="font-display font-bold text-xs text-[#6B3800]">VIP Member</span>
         </button>
       </div>
 
-      <!-- 獎賞白卡列表 (白卡 + 深金色禮物名 + 灰色細字) -->
-      <div id="rewards-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
-        <!-- 由 JS 渲染禮物白卡 -->
+      <!-- Games for You 標題列 -->
+      <div class="flex items-center justify-between pt-2 px-1">
+        <div class="flex items-center gap-2">
+          <h2 class="font-display font-bold text-2xl text-bright-gold drop-shadow">
+            Games for You
+          </h2>
+          <span class="text-xl">🎆</span>
+        </div>
+        <button onclick="switchTab('games')" class="text-bright-gold text-xs font-bold underline">
+          全部 8 款 →
+        </button>
+      </div>
+
+      <!-- 2x2 精選遊戲白卡網格 (對照圖 1：白卡 + 深金色遊戲名 #C9A227 + 灰色細字 #666666 + 右下角金色箭咀) -->
+      <div id="home-games-grid" class="grid grid-cols-2 gap-3.5">
+        <!-- 由 JS 渲染前 4 款主打遊戲 -->
+      </div>
+
+      <!-- 分享賺分快捷橫幅 (白卡 + 深金色標題 + 灰色細字) -->
+      <div class="game-white-card p-4 flex items-center justify-between gap-3">
+        <div class="min-w-0">
+          <h3 class="text-deep-gold font-black text-base">🧧 分享好友賺 +150 分</h3>
+          <p class="text-card-gray text-xs mt-0.5 truncate">點擊遊戲下載連結每款再賞 +50 分！</p>
+        </div>
+        <button onclick="shareToFriends()" class="shrink-0 bg-laisee-red text-bright-gold font-black text-xs px-3.5 py-2.5 rounded-xl shadow active:scale-95 transition">
+          立即分享
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ==================== 2. GAMES 分頁 (對照圖 2：8 個遊戲白卡) ==================== -->
+    <section id="view-games" class="view-section hidden space-y-4 animate-view">
+      <header class="text-center pt-1">
+        <div class="inline-flex items-center gap-1.5 text-bright-gold text-sm font-bold">
+          <span>✦</span><span>點擊卡片前往官方網站下載儲分</span><span>✦</span>
+        </div>
+        <h1 class="font-display font-bold text-4xl gold-3d-title mt-0.5">
+          Games for You
+        </h1>
+        <p class="text-bright-gold/95 text-xs font-medium mt-1">
+          Fun learning games to play today!（每點擊下載 +50 分）
+        </p>
+      </header>
+
+      <!-- 8 個遊戲 2x4 白卡網格 (對照圖 2) -->
+      <div id="all-games-grid" class="grid grid-cols-2 gap-3.5 pt-1">
+        <!-- 由 JS 渲染全部 8 款遊戲：白卡 #FFFDF5 + 深金遊戲名 #C9A227 + 灰色細字 #666666 -->
       </div>
     </section>
 
-    <!-- ==================== 4. PROFILE 頁面 (會員中心 / 點擊與分享紀錄) ==================== -->
-    <section id="tab-profile" class="tab-section hidden space-y-6 animate-pop">
-      
-      <!-- 會員頂部大字資訊 (紅底 + 金大字) -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-bright-gold/30 pb-5">
-        <div class="flex items-center gap-4">
-          <div class="w-16 h-16 rounded-2xl bg-bright-gold text-laisee-red font-black text-2xl flex items-center justify-center border-2 border-white shadow-lg">
-            VIP
-          </div>
-          <div>
-            <h2 class="text-bright-gold font-black text-2xl sm:text-3xl">陳小朋友家長</h2>
-            <p class="text-bright-gold/90 text-xs sm:text-sm mt-0.5">會員編號：PL-882910 ・ 喜慶黃金會員</p>
-          </div>
-        </div>
-        <div class="bg-laisee-dark/80 border-2 border-bright-gold rounded-2xl px-5 py-3 text-right">
-          <div class="text-bright-gold/85 text-xs font-bold">累計總積分</div>
-          <div id="profile-points" class="text-bright-gold font-black text-3xl">880</div>
-        </div>
-      </div>
+    <!-- ==================== 3. REWARDS 分頁 (對照圖 3：金色積分大卡 + 4 格禮物白卡) ==================== -->
+    <section id="view-rewards" class="view-section hidden space-y-4 animate-view">
+      <header class="text-center pt-1">
+        <h1 class="font-display font-bold text-4xl gold-3d-title">
+          Rewards
+        </h1>
+      </header>
 
-      <!-- 分享給朋友賺分白卡 (白卡 + 深金色小 Title + 灰色細字) -->
-      <div class="festive-card rounded-3xl p-6 space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-deep-gold font-black text-xl flex items-center gap-2">
-            <span>🧧 分享給朋友賺大錢</span>
-          </h3>
-          <span class="px-3 py-1 rounded-full bg-laisee-red text-bright-gold text-xs font-black">每次分享 +150 分</span>
+      <!-- 金色大積分進度卡片 (對照圖 3) -->
+      <div class="gold-banner-box rounded-3xl p-4 pt-5 relative mt-3">
+        <div class="flex items-center gap-3">
+          <!-- 左側戴紅帽小熊頭像 -->
+          <div class="w-20 h-20 rounded-2xl bg-[#FFFDF5] border-2 border-[#E5A910] flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-16 h-16" viewBox="0 0 80 80" fill="none">
+              <circle cx="20" cy="24" r="10" fill="#FFFDF8" stroke="#E0C9A6" stroke-width="2"/>
+              <circle cx="60" cy="24" r="10" fill="#FFFDF8" stroke="#E0C9A6" stroke-width="2"/>
+              <ellipse cx="40" cy="46" rx="28" ry="24" fill="#FFFDF8"/>
+              <!-- 喜慶小紅帽 -->
+              <path d="M22 25 C22 12, 58 12, 58 25 Z" fill="#E60012" stroke="#FFD700" stroke-width="2"/>
+              <circle cx="40" cy="18" r="4" fill="#FFD700"/>
+              <circle cx="30" cy="45" r="4" fill="#2B1810"/>
+              <circle cx="50" cy="45" r="4" fill="#2B1810"/>
+              <ellipse cx="22" cy="52" rx="4.5" ry="2.5" fill="#FFB3C1"/>
+              <ellipse cx="58" cy="52" rx="4.5" ry="2.5" fill="#FFB3C1"/>
+              <path d="M36 52 Q40 58 44 52 Z" fill="#E63946"/>
+            </svg>
+          </div>
+
+          <!-- 右側大字積分餘額 -->
+          <div class="flex-1">
+            <div class="font-display font-bold text-[#3D1E00] text-3xl leading-none">
+              <span id="rewards-balance">1250</span> <span class="text-xl">points</span>
+            </div>
+            <p class="text-[#5C3000] font-bold text-xs mt-1">Your Points Balance</p>
+          </div>
         </div>
-        <p class="text-card-gray text-sm leading-relaxed">
-          將你嘅專屬喜慶推薦連結發送俾親朋好友，只要朋友透過連結瀏覽 Phonics Land 並下載任何一款學習遊戲，你即可自動獲得 150 積分獎賞！
+
+        <!-- 金色發光進度條 -->
+        <div class="mt-3.5 bg-[#B87A00]/40 rounded-full h-3.5 p-0.5 border border-[#FFF2A6]/60">
+          <div id="rewards-progress-bar" class="gold-progress-fill h-full rounded-full transition-all duration-500" style="width: 62.5%;"></div>
+        </div>
+        <p class="text-center text-[#4A2500] font-bold text-[11px] mt-2">
+          🪙 <span id="rewards-to-next">750</span> points to next reward! • Next reward at 2000 points
         </p>
-
-        <!-- 推薦連結複製框 -->
-        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-          <input id="ref-link-input" type="text" readonly value="https://phonicsland.hk/?ref=VIP882910" 
-            class="w-full bg-white border-2 border-deep-gold/40 rounded-xl px-4 py-3 text-card-gray font-mono text-sm focus:outline-none" />
-          <button onclick="copyRefLink()" class="btn-red-action px-6 py-3 rounded-xl font-black text-sm shrink-0 flex items-center justify-center gap-2">
-            <span>📋 複製連結 (+150分)</span>
-          </button>
-        </div>
-
-        <!-- 快捷社交分享按鈕 -->
-        <div class="grid grid-cols-2 gap-3 pt-2">
-          <button onclick="shareWhatsApp()" class="py-2.5 px-4 rounded-xl border-2 border-deep-gold/40 text-deep-gold font-bold text-sm hover:bg-deep-gold/10 transition flex items-center justify-center gap-2">
-            <span>💬 分享至 WhatsApp</span>
-          </button>
-          <button onclick="shareReferral()" class="py-2.5 px-4 rounded-xl border-2 border-deep-gold/40 text-deep-gold font-bold text-sm hover:bg-deep-gold/10 transition flex items-center justify-center gap-2">
-            <span>📲 系統一鍵分享</span>
-          </button>
-        </div>
       </div>
 
-      <!-- 會員積分紀錄白卡 (白卡 + 深金色小 Title + 灰色細字) -->
-      <div class="festive-card rounded-3xl p-6 space-y-4">
-        <div class="flex items-center justify-between">
-          <h3 class="text-deep-gold font-black text-xl">📜 積分賺取及兌換紀錄</h3>
-          <span class="text-card-gray text-xs">即時更新</span>
-        </div>
-        <div id="history-list" class="divide-y divide-gray-200">
-          <!-- 由 JS 渲染紀錄 -->
-        </div>
+      <!-- Rewards to Redeem 標題 -->
+      <div class="flex items-center justify-between pt-1 px-1">
+        <h2 class="font-display font-bold text-xl text-bright-gold drop-shadow">
+          Rewards to Redeem
+        </h2>
+        <span class="text-xs text-bright-gold/90 font-bold">點擊白卡立即兌換</span>
       </div>
 
+      <!-- 2x2 禮物白卡網格 (對照圖 3：白卡 + 深金色禮物名 #C9A227 + 灰色細字 #666666) -->
+      <div id="rewards-grid" class="grid grid-cols-2 gap-3.5">
+        <!-- 由 JS 渲染獎賞白卡 -->
+      </div>
+    </section>
+
+    <!-- ==================== 4. PROFILE 分頁 (對照圖 4：大白卡會員中心 + 分享賺分) ==================== -->
+    <section id="view-profile" class="view-section hidden space-y-4 animate-view">
+      <header class="flex items-center justify-between pt-1">
+        <button onclick="switchTab('home')" class="w-9 h-9 rounded-full bg-bright-gold/20 border border-bright-gold text-bright-gold flex items-center justify-center font-black">
+          ←
+        </button>
+        <h1 class="font-display font-bold text-3xl gold-3d-title">
+          My Profile
+        </h1>
+        <div class="w-9"></div>
+      </header>
+
+      <!-- 主白色會員卡片 (對照圖 4) -->
+      <div class="game-white-card p-5 pt-6 text-center space-y-4">
+        
+        <!-- 右上角 VIP Member 金色絲帶徽章 -->
+        <div class="vip-ribbon-badge absolute top-4 right-4 rounded-xl px-2.5 py-1.5 text-center z-10">
+          <div class="font-display font-bold text-xs text-[#4A2500] leading-none">VIP</div>
+          <div class="font-display font-bold text-[10px] text-[#4A2500] leading-tight">Member</div>
+        </div>
+
+        <!-- 穿金色唐裝小熊公仔頭像 -->
+        <div class="flex justify-center">
+          <div class="w-28 h-28 rounded-full bg-amber-50 border-2 border-deep-gold/30 flex items-center justify-center shadow-inner">
+            <svg class="w-24 h-24" viewBox="0 0 100 100" fill="none">
+              <circle cx="28" cy="24" r="11" fill="#FFFDF8" stroke="#E0C9A6" stroke-width="2"/>
+              <circle cx="72" cy="24" r="11" fill="#FFFDF8" stroke="#E0C9A6" stroke-width="2"/>
+              <ellipse cx="50" cy="44" rx="30" ry="25" fill="#FFFDF8" stroke="#EADBC8" stroke-width="1.5"/>
+              <circle cx="39" cy="42" r="4" fill="#2B1810"/>
+              <circle cx="61" cy="42" r="4" fill="#2B1810"/>
+              <ellipse cx="31" cy="49" rx="4.5" ry="2.5" fill="#FFB3C1"/>
+              <ellipse cx="69" cy="49" rx="4.5" ry="2.5" fill="#FFB3C1"/>
+              <path d="M46 49 Q50 54 54 49" stroke="#E63946" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- 金色喜慶唐裝背心 -->
+              <path d="M26 68 Q50 62 74 68 L78 90 Q50 95 22 90 Z" fill="#FFD026" stroke="#C9A227" stroke-width="2"/>
+              <line x1="50" y1="66" x2="50" y2="91" stroke="#B8860B" stroke-width="2"/>
+              <circle cx="50" cy="76" r="3" fill="#E60012"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 會員名稱 (深金色標題 + 灰色細字) -->
+        <div>
+          <h2 class="text-deep-gold font-display font-bold text-2xl">Liam Chen</h2>
+          <p class="text-card-gray text-xs mt-0.5">會員編號：PL-882910 • 累計點擊導流 <span id="profile-clicks-count" class="font-bold text-deep-gold">0</span> 次</p>
+        </div>
+
+        <!-- 儲分進度報告區塊 (對照圖 4 Learning Report 樣式) -->
+        <div class="bg-[#FFF9E6] border border-deep-gold/25 rounded-2xl p-3.5 text-left space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-deep-gold font-black text-sm">🏆 導流儲分任務進度</span>
+            <span class="text-card-gray text-xs font-bold"><span id="profile-points-text">1250</span> / 2000 分</span>
+          </div>
+          <div class="bg-amber-200/60 h-3 rounded-full overflow-hidden p-0.5">
+            <div id="profile-progress-bar" class="gold-progress-fill h-full rounded-full transition-all duration-500" style="width: 62.5%;"></div>
+          </div>
+        </div>
+
+        <!-- 分享給朋友賺分區塊 (白卡內深金色標題 + 灰色細字) -->
+        <div class="bg-[#FFF9E6] border border-deep-gold/25 rounded-2xl p-3.5 text-left space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-deep-gold font-black text-sm">🧧 分享給朋友賺積分</span>
+            <span class="text-xs font-bold text-deep-gold">+150 分 / 次</span>
+          </div>
+          <p class="text-card-gray text-xs leading-relaxed">
+            複製專屬連結發送給好友，每成功分享一次即賞 150 積分，輕鬆換領 $200 獎賞！
+          </p>
+          <div class="flex gap-2">
+            <input id="share-url-box" type="text" readonly value="https://phonicsland.hk/?ref=LIAM88"
+              class="w-full bg-white border border-deep-gold/40 rounded-xl px-3 py-2 text-card-gray text-xs font-mono focus:outline-none" />
+            <button onclick="copyShareLink()" class="shrink-0 bg-laisee-red text-bright-gold font-bold text-xs px-3.5 py-2 rounded-xl shadow active:scale-95 transition">
+              複製
+            </button>
+          </div>
+        </div>
+
+        <!-- 對照圖 4 底部大金色按鈕：兌換 $200 獎賞 / 分享賺分 -->
+        <button onclick="shareToFriends()" class="w-full gold-banner-box py-3.5 rounded-2xl font-display font-bold text-lg text-[#5C2800] active:scale-98 transition">
+          分享好友賺分・衝刺 $200 獎賞
+        </button>
+      </div>
+
+      <!-- 對照圖 4 底部白色膠囊 WhatsApp 分享按鈕 -->
+      <div class="text-center pt-1">
+        <button onclick="shareWhatsApp()" class="inline-flex items-center gap-2 bg-card-white border-2 border-deep-gold/40 px-6 py-2.5 rounded-full shadow-lg active:scale-95 transition">
+          <span class="w-5 h-5 rounded-full bg-[#25D366] text-white text-xs flex items-center justify-center font-bold">💬</span>
+          <span class="text-deep-gold font-black text-sm">WhatsApp 分享給朋友 (+150分)</span>
+        </button>
+      </div>
     </section>
 
   </main>
 
-  <!-- 手機版底部固定導覽列 (紅底 + 金字) -->
-  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-laisee-dark/95 backdrop-blur-md border-t-2 border-bright-gold/40 px-2 py-2 shadow-2xl">
-    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
-      <button onclick="switchTab('home')" data-nav="home" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-bright-gold transition">
-        <span class="text-xl leading-none">🏮</span>
+  <!-- ==================== 底部懸浮白色圓角導覽列 (完全還原 4 張參考圖底部導覽) ==================== -->
+  <nav class="fixed bottom-3 inset-x-0 z-40 px-4">
+    <div class="floating-bottom-nav max-w-md mx-auto rounded-[28px] px-2 py-2 grid grid-cols-4 gap-1">
+      
+      <button onclick="switchTab('home')" data-tab="home" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+        <span class="text-xl leading-none">🏠</span>
         <span class="text-[11px] font-bold mt-1">Home</span>
       </button>
-      <button onclick="switchTab('games')" data-nav="games" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-bright-gold/75 transition">
+
+      <button onclick="switchTab('games')" data-tab="games" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
         <span class="text-xl leading-none">🎮</span>
         <span class="text-[11px] font-bold mt-1">Games</span>
       </button>
-      <button onclick="switchTab('rewards')" data-nav="rewards" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-bright-gold/75 transition">
+
+      <button onclick="switchTab('rewards')" data-tab="rewards" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
         <span class="text-xl leading-none">🎁</span>
         <span class="text-[11px] font-bold mt-1">Rewards</span>
       </button>
-      <button onclick="switchTab('profile')" data-nav="profile" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-bright-gold/75 transition">
+
+      <button onclick="switchTab('profile')" data-tab="profile" class="tab-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
         <span class="text-xl leading-none">👤</span>
         <span class="text-[11px] font-bold mt-1">Profile</span>
       </button>
+
     </div>
   </nav>
 
-  <!-- 導流跳轉與加分確認視窗 (自訂 Modal，絕不使用 alert) -->
-  <div id="redirect-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-    <div class="festive-card rounded-3xl max-w-md w-full p-6 text-center space-y-4 animate-pop">
-      <div id="modal-icon" class="w-16 h-16 mx-auto rounded-2xl bg-laisee-red text-bright-gold text-3xl flex items-center justify-center shadow-lg">
-        🎉
+  <!-- ==================== 導流介紹與外部網站下載確認彈窗 (白卡 + 深金名 + 灰色細字) ==================== -->
+  <div id="download-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-xs p-4">
+    <div class="game-white-card max-w-sm w-full p-6 text-center space-y-3.5 animate-view">
+      <div id="modal-emoji" class="w-16 h-16 mx-auto rounded-2xl bg-amber-100 border border-deep-gold/40 flex items-center justify-center text-4xl shadow-inner">
+        🎮
       </div>
-      <h3 id="modal-title" class="text-deep-gold font-black text-2xl">正在前往合作下載網站</h3>
-      <p id="modal-desc" class="text-card-gray text-sm leading-relaxed">
-        你已成功觸發導流獎賞，系統已為你存入積分！即將開啟外部應用程式商店頁面。
+      <!-- 深金色遊戲名 -->
+      <h3 id="modal-game-title" class="text-deep-gold font-display font-bold text-2xl">
+        Letter Adventure
+      </h3>
+      <!-- 灰色介紹細字 -->
+      <p id="modal-game-desc" class="text-card-gray text-xs leading-relaxed">
+        介紹內容載入中...
       </p>
-      <div class="bg-amber-50 border border-deep-gold/30 rounded-xl p-3">
-        <span class="text-deep-gold font-black text-base" id="modal-reward-badge">+50 喜慶積分已入帳！</span>
+      <div class="bg-amber-50 border border-deep-gold/30 rounded-xl py-2 px-3">
+        <span id="modal-points-msg" class="text-deep-gold font-black text-xs">
+          🧧 點擊導流已自動存入 +50 points！
+        </span>
       </div>
-      <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
-        <a id="modal-external-link" href="#" target="_blank" rel="noopener noreferrer" onclick="closeModal()" class="btn-red-action w-full py-3 rounded-xl font-black text-sm text-center">
-          立即前往下載頁面 ↗
+      <div class="flex flex-col gap-2 pt-1">
+        <a id="modal-download-url" href="#" target="_blank" rel="noopener noreferrer" onclick="closeDownloadModal()"
+          class="w-full bg-laisee-red text-bright-gold font-black text-sm py-3 rounded-xl shadow-md block">
+          前往合作網站下載 ↗
         </a>
-        <button onclick="closeModal()" class="w-full py-3 rounded-xl border-2 border-gray-300 text-card-gray font-bold text-sm hover:bg-gray-100 transition">
-          留在本頁繼續賺分
+        <button onclick="closeDownloadModal()" class="w-full py-2.5 rounded-xl border border-gray-300 text-card-gray font-bold text-xs">
+          返回繼續瀏覽
         </button>
       </div>
     </div>
   </div>
 
-  <!-- 輕量提示 Toast -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden bg-bright-gold text-laisee-red font-black text-sm px-5 py-3 rounded-full shadow-2xl border-2 border-white items-center gap-2">
-    <span id="toast-icon">🧧</span>
-    <span id="toast-msg">成功獲得積分！</span>
+  <!-- 輕量提示氣泡 -->
+  <div id="toast-box" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden bg-bright-gold text-[#5C1A00] font-black text-xs px-4 py-2.5 rounded-full shadow-xl border-2 border-white">
+    <span id="toast-text">成功獲得積分！</span>
   </div>
 
   <script>
-    // ==================== 狀態管理與模擬資料 ====================
-    const STORAGE_KEY = 'phonics_land_state_v1';
-
-    // 8 個遊戲資料 (純介紹及導流其他網站下載)
-    const GAMES_DATA = [
+    // ==================== 8 款遊戲資料（對應圖 2 的 8 個遊戲名稱 + 純介紹及外部網站下載導流） ====================
+    const GAMES = [
       {
-        id: 'g1',
-        name: 'ABC Phonics Rocket 拼音火箭',
-        age: '3-6 歲適用',
-        platform: 'iOS / Android 官網下載',
+        id: 'letter-adventure',
+        name: 'Letter Adventure',
+        subtitle: '26 個字母自然拼讀冒險',
+        icon: '🔤',
+        badge: 'ABC 拼讀',
         points: 50,
-        emoji: '🚀',
-        desc: '透過太空探險互動遊戲，學習 26 個英文字母基本發音（Letter Sounds）與自然拼讀規則，畫面生動有趣。',
+        desc: '透過趣味字母積木與小熊導師互動，學習 26 個英文字母基本發音（Letter Sounds），適合 3-6 歲幼兒啟蒙。點擊前往官方網站免費下載。',
         url: 'https://www.starfall.com/'
       },
       {
-        id: 'g2',
-        name: 'Jolly Songs 歡樂兒歌拼音',
-        age: '3-7 歲適用',
-        platform: 'App Store / Google Play',
+        id: 'sound-bingo',
+        name: 'Sound Bingo',
+        subtitle: '聽音辨字賓果連線挑戰',
+        icon: '🎤',
+        badge: '聽力訓練',
         points: 50,
-        emoji: '🎵',
-        desc: '結合經典 42 個英語音素兒歌與動作記憶法，讓小朋友邊唱邊記住複合輔音與長短母音。',
-        url: 'https://www.jollylearning.co.uk/'
-      },
-      {
-        id: 'g3',
-        name: 'Monster Phonics 怪獸拼讀城',
-        age: '4-8 歲適用',
-        platform: '網頁版 / 平板下載',
-        points: 50,
-        emoji: '👾',
-        desc: '用顏色區分不同發音規則的可愛小怪獸，幫助孩子輕鬆克服不規則拼寫（Tricky Words）難關。',
-        url: 'https://monsterphonics.com/'
-      },
-      {
-        id: 'g4',
-        name: 'Reading Eggs 魔法閱讀蛋',
-        age: '4-9 歲適用',
-        platform: '官方網站免費試玩下載',
-        points: 50,
-        emoji: '🥚',
-        desc: '循序漸進式 Phonics 闖關地圖，由單音節拼讀過渡到完整英文繪本自主閱讀，超過 2000 個互動小遊戲。',
-        url: 'https://readingeggs.com/'
-      },
-      {
-        id: 'g5',
-        name: 'Endless Alphabet 怪獸字母表',
-        age: '3-6 歲適用',
-        platform: 'iOS / Android 商店導流',
-        points: 50,
-        emoji: '🦖',
-        desc: '會發出字母讀音的趣味拼圖字母，每次拼出單字都會播放搞笑動畫解釋詞義，建立早期詞彙量。',
-        url: 'https://www.originatorkids.com/'
-      },
-      {
-        id: 'g6',
-        name: 'Teach Your Monster to Read',
-        age: '4-8 歲適用',
-        platform: '電腦版免費 / 手機版下載',
-        points: 50,
-        emoji: '🛸',
-        desc: '英國知名教育基金會開發，小朋友自創專屬小怪獸，在星際旅程中完成拼讀與句子理解挑戰。',
-        url: 'https://www.teachyourmonster.org/'
-      },
-      {
-        id: 'g7',
-        name: 'Phonics Ninja 拼音小忍者',
-        age: '5-9 歲適用',
-        platform: 'iOS / Android 速下載',
-        points: 50,
-        emoji: '🥷',
-        desc: '節奏明快的切水果式拼音反應遊戲，聽到讀音後迅速斬開正確字母組合，訓練聽音辨字速度。',
+        desc: '聆聽標準英語發音並配對賓果卡上的字母組合，訓練小朋友耳朵對音素（Phonemes）的敏銳度。點擊跳轉至合作學習網下載。',
         url: 'https://www.phonicshero.com/'
       },
       {
-        id: 'g8',
-        name: 'Oxford Owl 劍橋牛津拼音庫',
-        age: '5-10 歲適用',
-        platform: '官方電子書網站導流',
+        id: 'word-puzzle',
+        name: 'Word Puzzle',
+        subtitle: 'CVC 單字拼圖配對樂',
+        icon: '🧩',
+        badge: '拼字遊戲',
         points: 50,
-        emoji: '🦉',
-        desc: '收錄海量牛津分級拼音讀物與有聲點讀練習，支援家長在家陪伴孩子進行系統化自然拼讀訓練。',
+        desc: '將子音與母音拼圖塊組合成完整英文單字，配合可愛動畫即時發音，輕鬆掌握拼讀規律。點擊前往外部平台下載體驗。',
+        url: 'https://www.originatorkids.com/'
+      },
+      {
+        id: 'reading-quest',
+        name: 'Reading Quest',
+        subtitle: '星星繪本闖關閱讀之旅',
+        icon: '📖',
+        badge: '繪本閱讀',
+        points: 50,
+        desc: '循序漸進式英文分級閱讀故事書，每讀完一個章節即可收集星星徽章，培養自主閱讀習慣。點擊導流至官方網站下載。',
+        url: 'https://readingeggs.com/'
+      },
+      {
+        id: 'lai-see-catch',
+        name: 'Lai See Catch',
+        subtitle: '新年接利是拼讀反應戰',
+        icon: '🧧',
+        badge: '喜慶限定',
+        points: 50,
+        desc: '喜慶新春特別版遊戲！接住寫有正確發音字母的金色利是封，避開干擾字卡，訓練快速拼讀反應。點擊前往合作網站下載。',
+        url: 'https://www.teachyourmonster.org/'
+      },
+      {
+        id: 'memory-match',
+        name: 'Memory Match',
+        subtitle: '發音圖卡翻翻樂記憶賽',
+        icon: '🃏',
+        badge: '記憶配對',
+        points: 50,
+        desc: '翻開圖卡找出相同起始音（Initial Sounds）的單字與圖案，強化視覺與聽覺雙重記憶連結。點擊前往外部商店下載。',
+        url: 'https://monsterphonics.com/'
+      },
+      {
+        id: 'sing-and-say',
+        name: 'Sing and Say',
+        subtitle: '歡樂韻律兒歌跟唱學堂',
+        icon: '🎵',
+        badge: '兒歌拼音',
+        points: 50,
+        desc: '收錄過百首朗朗上口的 Phonics 韻律兒歌與動作示範，讓孩子邊唱邊跳自然開口說標準英語。點擊導流至合作官網下載。',
+        url: 'https://www.jollylearning.co.uk/'
+      },
+      {
+        id: 'daily-challenge',
+        name: 'Daily Challenge',
+        subtitle: '每日 10 分鐘拼讀打卡挑戰',
+        icon: '👑',
+        badge: '每日任務',
+        points: 50,
+        desc: '每天只需 10 分鐘完成三項精選自然拼讀小測驗，累積皇冠成就，建立持之以恆的學習好習慣。點擊前往外部網站下載。',
         url: 'https://www.oxfordowl.co.uk/'
       }
     ];
 
-    // 獎賞兌換資料 (白卡 + 深金色禮物名 + 灰色細字)
-    const REWARDS_DATA = [
+    // ==================== 獎賞資料（對應圖 3 的 4 格白卡禮物 + 深金色禮物名 + 灰色細字） ====================
+    const REWARDS = [
       {
-        id: 'r1',
-        name: '$200 超級市場現金利是券',
-        cost: 2000,
-        badge: '最受歡迎',
-        emoji: '🧧',
-        desc: '可於全港各大連鎖超級市場使用，無最低消費限制，兌換後電子禮券即時發送至會員電郵。'
+        id: 'sticker',
+        name: 'Sticker',
+        desc: '喜慶小熊限定動態貼紙組',
+        cost: 100,
+        icon: '🐻'
       },
       {
-        id: 'r2',
-        name: '$100 書店圖書及文具禮券',
-        cost: 1000,
-        badge: '熱門兌換',
-        emoji: '📚',
-        desc: '適用於購買兒童英文故事書、Phonics 練習冊及開學文具套裝，鼓勵小朋友愛上閱讀。'
+        id: 'gold-frame',
+        name: 'Gold Avatar Frame',
+        desc: '尊貴黃金雕花頭像邊框',
+        cost: 300,
+        icon: '🖼️'
       },
       {
-        id: 'r3',
-        name: 'Phonics 實體發音閃卡大禮盒',
-        cost: 650,
-        badge: '限量禮品',
-        emoji: '🃏',
-        desc: '內含 120 張雙面防水護眼拼音卡及發音規則海報，包郵寄送到府，隨時隨地親子互動。'
-      },
-      {
-        id: 'r4',
-        name: '$50 連鎖咖啡店電子現金券',
+        id: 'hidden-game',
+        name: 'Hidden Game',
+        desc: '解鎖神秘隱藏版學習網站禮包',
         cost: 500,
-        badge: '家長最愛',
-        emoji: '☕',
-        desc: '慰勞辛苦陪伴小朋友學習的爸爸媽媽，兌換後憑二維碼即可於全線分店享用飲品及輕食。'
+        icon: '🕹️'
+      },
+      {
+        id: 'sticker-pack',
+        name: 'Sticker Pack',
+        desc: '豪華新春大禮包 / 衝刺 $200 券',
+        cost: 1000,
+        icon: '🧧'
       }
     ];
 
-    // 預設會員狀態
-    let state = {
-      points: 880,
-      clickedGameIds: [],
-      shareCount: 0,
-      history: [
-        { title: '新會員喜慶迎新利是賞', delta: '+880', time: '今日 10:00' }
-      ]
+    // ==================== 會員狀態 ====================
+    let userState = {
+      points: 1250,
+      clickedIds: [],
+      redeemedIds: []
     };
-
-    // 從 localStorage 讀取紀錄
-    function loadState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          state = { ...state, ...JSON.parse(saved) };
-        }
-      } catch (e) {
-        console.warn('無法讀取本地儲存狀態', e);
-      }
-    }
 
     function saveState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn('無法儲存狀態', e);
-      }
+        localStorage.setItem('phonics_land_festive_v2', JSON.stringify(userState));
+      } catch (e) {}
     }
 
-    // ==================== 頁面切換邏輯 ====================
-    function switchTab(tabName) {
-      // 隱藏所有分頁
-      document.querySelectorAll('.tab-section').forEach(sec => {
-        sec.classList.add('hidden');
-      });
-      // 顯示目標分頁
-      const target = document.getElementById(`tab-${tabName}`);
-      if (target) {
-        target.classList.remove('hidden');
-      }
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('phonics_land_festive_v2');
+        if (raw) userState = { ...userState, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
 
-      // 更新桌面版導覽高亮
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        if (btn.dataset.nav === tabName) {
-          btn.classList.add('bg-bright-gold', 'text-laisee-red');
-          btn.classList.remove('text-bright-gold');
-        } else {
-          btn.classList.remove('bg-bright-gold', 'text-laisee-red');
-          btn.classList.add('text-bright-gold');
-        }
-      });
+    // ==================== 分頁切換 ====================
+    function switchTab(tab) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${tab}`);
+      if (target) target.classList.remove('hidden');
 
-      // 更新手機版導覽高亮
-      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-        if (btn.dataset.nav === tabName) {
-          btn.classList.add('bg-bright-gold/20', 'text-bright-gold');
-          btn.classList.remove('text-bright-gold/75');
+      // 更新底部白色導覽列高亮樣式（對應參考圖）
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isCurrent = btn.dataset.tab === tab;
+        if (isCurrent) {
+          btn.classList.add('bg-[#FFD026]/30', 'text-[#C98A00]');
+          btn.classList.remove('text-card-gray');
         } else {
-          btn.classList.remove('bg-bright-gold/20', 'text-bright-gold');
-          btn.classList.add('text-bright-gold/75');
+          btn.classList.remove('bg-[#FFD026]/30', 'text-[#C98A00]');
+          btn.classList.add('text-card-gray');
         }
       });
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // ==================== 渲染畫面元件 ====================
-    function updatePointsUI() {
-      document.getElementById('header-points').textContent = state.points;
-      document.getElementById('home-points-display').textContent = state.points;
-      document.getElementById('rewards-points').textContent = state.points;
-      document.getElementById('profile-points').textContent = state.points;
-
-      const needed = Math.max(0, 2000 - state.points);
-      document.getElementById('points-needed').textContent = needed;
-      document.getElementById('clicked-count').textContent = state.clickedGameIds.length;
-    }
-
-    // 產生單張遊戲白卡 HTML (嚴格遵守：白卡 #FFFDF5 + 深金遊戲名 #C9A227 + 灰色細字 #666666)
-    function createGameCardHTML(game) {
-      const isClicked = state.clickedGameIds.includes(game.id);
+    // ==================== 渲染卡片（嚴格遵守：白卡 #FFFDF5 + 深金色遊戲名 #C9A227 + 灰色細字 #666666） ====================
+    function buildGameCard(game, showArrow = true) {
+      const clicked = userState.clickedIds.includes(game.id);
       return `
-        <div class="festive-card rounded-3xl p-5 flex flex-col justify-between gap-4">
-          <div class="flex items-start gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-amber-100/80 border border-deep-gold/30 flex items-center justify-center text-3xl shrink-0">
-              ${game.emoji}
-            </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex flex-wrap items-center gap-2 mb-1">
-                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-deep-gold">${game.age}</span>
-                <span class="text-[11px] text-card-gray">${game.platform}</span>
-              </div>
-              <!-- 遊戲名：深金色 #C9A227 在白卡上 -->
-              <h4 class="text-deep-gold font-black text-lg sm:text-xl leading-snug">
-                ${game.name}
-              </h4>
-              <!-- 卡入面細字：灰色 #666666 -->
-              <p class="text-card-gray text-sm mt-1.5 leading-relaxed">
-                ${game.desc}
-              </p>
-            </div>
+        <button onclick="openGameIntro('${game.id}')" class="game-white-card p-3.5 pt-4 pb-3 flex flex-col items-center text-center justify-between min-h-[168px] w-full focus:outline-none">
+          <!-- 頂部狀態小標籤 -->
+          <div class="w-full flex items-center justify-between px-1">
+            <span class="text-[10px] font-bold text-card-gray bg-amber-100/70 px-2 py-0.5 rounded-full">${game.badge}</span>
+            <span class="text-[10px] font-black text-deep-gold">${clicked ? '✓ 已儲分' : `+${game.points} 分`}</span>
           </div>
 
-          <div class="pt-2 border-t border-gray-200/80 flex items-center justify-between gap-3">
-            <span class="text-xs font-bold text-card-gray">
-              ${isClicked ? '✅ 已領取導流積分' : `🎁 點擊下載賞 +${game.points} 分`}
-            </span>
-            <button onclick="handleGameClick('${game.id}')" 
-              class="${isClicked ? 'bg-amber-100 text-deep-gold border border-deep-gold/40' : 'btn-red-action'} px-4 py-2.5 rounded-xl font-black text-xs sm:text-sm flex items-center gap-1.5 shrink-0">
-              <span>${isClicked ? '再次前往網站 ↗' : `前往下載 (+${game.points}分)`}</span>
-            </button>
+          <!-- 中央插畫圖示 -->
+          <div class="text-5xl my-2 drop-shadow-xs transform transition-transform group-hover:scale-105">
+            ${game.icon}
           </div>
-        </div>
+
+          <!-- 遊戲名（深金色 #C9A227）與灰色介紹細字（#666666） -->
+          <div class="w-full px-1">
+            <h3 class="text-deep-gold font-display font-bold text-base sm:text-[17px] leading-tight">
+              ${game.name}
+            </h3>
+            <p class="text-card-gray text-[11px] mt-0.5 line-clamp-1">
+              ${game.subtitle}
+            </p>
+          </div>
+
+          ${showArrow ? `<span class="absolute bottom-2.5 right-3 text-deep-gold text-xs font-black">↗</span>` : ''}
+        </button>
       `;
     }
 
-    function renderGames() {
-      // 首頁精選 2 款
-      const homeContainer = document.getElementById('home-featured-games');
-      homeContainer.innerHTML = GAMES_DATA.slice(0, 2).map(createGameCardHTML).join('');
+    function renderAll() {
+      // 更新積分顯示
+      document.getElementById('home-points').textContent = userState.points;
+      document.getElementById('rewards-balance').textContent = userState.points;
+      document.getElementById('profile-points-text').textContent = userState.points;
+      document.getElementById('profile-clicks-count').textContent = userState.clickedIds.length;
 
-      // Games 頁面全部 8 款
-      const gamesGrid = document.getElementById('games-grid');
-      gamesGrid.innerHTML = GAMES_DATA.map(createGameCardHTML).join('');
-    }
+      // 進度條計算（以 2000 分为目標）
+      const targetPoints = 2000;
+      const pct = Math.min(100, Math.round((userState.points / targetPoints) * 100));
+      const remain = Math.max(0, targetPoints - userState.points);
+      document.getElementById('rewards-progress-bar').style.width = `${pct}%`;
+      document.getElementById('profile-progress-bar').style.width = `${pct}%`;
+      document.getElementById('rewards-to-next').textContent = remain;
 
-    function renderRewards() {
-      const rewardsGrid = document.getElementById('rewards-grid');
-      rewardsGrid.innerHTML = REWARDS_DATA.map(item => {
-        const canRedeem = state.points >= item.cost;
+      // 渲染 Home 的 4 張遊戲白卡（對照圖 1）
+      document.getElementById('home-games-grid').innerHTML = GAMES.slice(0, 4).map(g => buildGameCard(g, true)).join('');
+
+      // 渲染 Games 的 8 張遊戲白卡（對照圖 2）
+      document.getElementById('all-games-grid').innerHTML = GAMES.map(g => buildGameCard(g, false)).join('');
+
+      // 渲染 Rewards 的 4 張禮物白卡（對照圖 3：白卡 + 深金色禮物名 #C9A227 + 灰色細字 #666666）
+      document.getElementById('rewards-grid').innerHTML = REWARDS.map(r => {
+        const isRedeemed = userState.redeemedIds.includes(r.id);
         return `
-          <div class="festive-card rounded-3xl p-5 flex flex-col justify-between gap-4">
-            <div class="flex items-start gap-4">
-              <div class="w-14 h-14 rounded-2xl bg-amber-100/80 border border-deep-gold/30 flex items-center justify-center text-3xl shrink-0">
-                ${item.emoji}
-              </div>
-              <div class="flex-1">
-                <div class="flex items-center justify-between gap-2 mb-1">
-                  <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-deep-gold">${item.badge}</span>
-                  <span class="text-xs font-black text-deep-gold">所需：${item.cost} 分</span>
-                </div>
-                <!-- Rewards 入面禮物名：深金色 #C9A227 在白卡上 -->
-                <h4 class="text-deep-gold font-black text-lg sm:text-xl leading-snug">
-                  ${item.name}
-                </h4>
-                <!-- 卡入面細字：灰色 #666666 -->
-                <p class="text-card-gray text-sm mt-1.5 leading-relaxed">
-                  ${item.desc}
-                </p>
-              </div>
+          <button onclick="redeemItem('${r.id}')" class="game-white-card p-4 flex flex-col items-center text-center justify-between min-h-[168px] w-full focus:outline-none">
+            <div class="text-5xl my-1.5 drop-shadow-xs">${r.icon}</div>
+            <div class="w-full">
+              <!-- 禮物名：深金色 #C9A227 -->
+              <h3 class="text-deep-gold font-display font-bold text-base leading-tight">
+                ${r.name}
+              </h3>
+              <!-- 卡入面細字：灰色 #666666 -->
+              <p class="text-card-gray text-[11px] mt-1 flex items-center justify-center gap-1">
+                <span>🪙</span>
+                <span>${isRedeemed ? '已兌換獎賞' : `${r.cost} points`}</span>
+              </p>
+              <p class="text-card-gray text-[10px] mt-0.5 line-clamp-1">${r.desc}</p>
             </div>
-
-            <div class="pt-2 border-t border-gray-200/80 flex items-center justify-between">
-              <span class="text-xs text-card-gray">
-                ${canRedeem ? '🎉 積分充足，可立即兌換' : `尚欠 ${item.cost - state.points} 積分`}
-              </span>
-              <button onclick="redeemReward('${item.id}')" 
-                class="${canRedeem ? 'btn-red-action' : 'bg-gray-200 text-gray-500 cursor-not-allowed'} px-5 py-2.5 rounded-xl font-black text-xs sm:text-sm transition">
-                ${canRedeem ? '立即兌換禮品' : '積分不足'}
-              </button>
-            </div>
-          </div>
+          </button>
         `;
       }).join('');
     }
 
-    function renderHistory() {
-      const list = document.getElementById('history-list');
-      list.innerHTML = state.history.map(item => {
-        const isPositive = item.delta.startsWith('+');
-        return `
-          <div class="py-3 flex items-center justify-between gap-3">
-            <div>
-              <p class="text-deep-gold font-bold text-sm">${item.title}</p>
-              <p class="text-card-gray text-xs mt-0.5">${item.time}</p>
-            </div>
-            <span class="font-black text-base ${isPositive ? 'text-deep-gold' : 'text-card-gray'}">
-              ${item.delta} 分
-            </span>
-          </div>
-        `;
-      }).join('');
-    }
-
-    // ==================== 互動邏輯：點擊導流賺分、分享賺分、兌換 ====================
-    function getCurrentTimeStr() {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      return `今日 ${hh}:${mm}`;
-    }
-
-    function addHistory(title, delta) {
-      state.history.unshift({
-        title,
-        delta,
-        time: getCurrentTimeStr()
-      });
-      if (state.history.length > 15) state.history.pop();
-    }
-
-    function handleGameClick(gameId) {
-      const game = GAMES_DATA.find(g => g.id === gameId);
+    // ==================== 導流點擊儲分與分享功能 ====================
+    function openGameIntro(gameId) {
+      const game = GAMES.find(g => g.id === gameId);
       if (!game) return;
 
-      const alreadyClicked = state.clickedGameIds.includes(gameId);
-      const modalTitle = document.getElementById('modal-title');
-      const modalDesc = document.getElementById('modal-desc');
-      const modalBadge = document.getElementById('modal-reward-badge');
-      const modalLink = document.getElementById('modal-external-link');
-      const modalIcon = document.getElementById('modal-icon');
-
-      modalIcon.textContent = game.emoji;
-      modalLink.href = game.url;
-
-      if (!alreadyClicked) {
-        state.clickedGameIds.push(gameId);
-        state.points += game.points;
-        addHistory(`點擊導流下載：${game.name}`, `+${game.points}`);
+      const firstTime = !userState.clickedIds.includes(game.id);
+      if (firstTime) {
+        userState.clickedIds.push(game.id);
+        userState.points += game.points;
         saveState();
-        refreshAll();
-
-        modalTitle.textContent = `前往 ${game.name}`;
-        modalDesc.textContent = `感謝支持！你已獲得首次點擊導流獎賞，點擊下方按鈕即可跳轉至合作官方網站下載試玩。`;
-        modalBadge.textContent = `🧧 +${game.points} 喜慶積分已自動入帳！`;
-      } else {
-        modalTitle.textContent = `再次前往 ${game.name}`;
-        modalDesc.textContent = `你早前已領取過此遊戲嘅導流積分，仍可隨時點擊下方連結前往官方網站下載或更新遊戲。`;
-        modalBadge.textContent = `✨ 歡迎繼續探索其他未領獎遊戲！`;
+        renderAll();
       }
 
-      const modal = document.getElementById('redirect-modal');
+      document.getElementById('modal-emoji').textContent = game.icon;
+      document.getElementById('modal-game-title').textContent = game.name;
+      document.getElementById('modal-game-desc').textContent = game.desc;
+      document.getElementById('modal-download-url').href = game.url;
+      document.getElementById('modal-points-msg').textContent = firstTime
+        ? `🧧 首次點擊導流成功！+${game.points} points 已入帳`
+        : `✨ 歡迎再次前往合作網站下載試玩！`;
+
+      const modal = document.getElementById('download-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
-    function closeModal() {
-      const modal = document.getElementById('redirect-modal');
+    function closeDownloadModal() {
+      const modal = document.getElementById('download-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
-    // 複製推薦連結並賺分
-    function copyRefLink() {
-      const input = document.getElementById('ref-link-input');
-      input.select();
-      input.setSelectionRange(0, 99999);
-      try {
-        document.execCommand('copy');
-      } catch (err) {
-        console.warn('複製失敗', err);
-      }
+    function redeemItem(rewardId) {
+      const item = REWARDS.find(r => r.id === rewardId);
+      if (!item) return;
 
-      state.shareCount += 1;
-      state.points += 150;
-      addHistory('分享專屬推薦連結給朋友', '+150');
-      saveState();
-      refreshAll();
-      showToast('已複製推薦連結！喜慶分享賞 +150 積分');
-    }
-
-    function shareReferral() {
-      const shareText = '🧧 推介你玩 Phonics Land 喜慶學習樂園！免費睇 8 大英文拼音遊戲介紹兼下載，邊學邊儲分換 $200 超市現金券：https://phonicsland.hk/?ref=VIP882910';
-      if (navigator.share) {
-        navigator.share({
-          title: 'Phonics Land 喜慶學習樂園',
-          text: shareText,
-          url: 'https://phonicsland.hk/?ref=VIP882910'
-        }).catch(() => {});
-      }
-      // 記錄分享獎勵
-      state.shareCount += 1;
-      state.points += 150;
-      addHistory('成功分享樂園給好友', '+150');
-      saveState();
-      refreshAll();
-      showToast('分享成功！喜慶利是賞 +150 積分');
-    }
-
-    function shareWhatsApp() {
-      const text = encodeURIComponent('🧧 推介你玩 Phonics Land 喜慶學習樂園！免費睇 8 大英文拼音遊戲介紹兼下載，邊學邊儲分換 $200 獎賞：https://phonicsland.hk/?ref=VIP882910');
-      state.points += 150;
-      addHistory('透過 WhatsApp 分享給朋友', '+150');
-      saveState();
-      refreshAll();
-      showToast('WhatsApp 分享獎賞 +150 積分已入帳！');
-      window.open(`https://wa.me/?text=${text}`, '_blank', 'noopener,noreferrer');
-    }
-
-    function redeemReward(rewardId) {
-      const reward = REWARDS_DATA.find(r => r.id === rewardId);
-      if (!reward) return;
-
-      if (state.points < reward.cost) {
-        showToast('積分不足，快去點擊遊戲或分享賺分啦！');
+      if (userState.redeemedIds.includes(item.id)) {
+        showToast(`你已經兌換過「${item.name}」啦！`);
         return;
       }
 
-      state.points -= reward.cost;
-      addHistory(`兌換獎賞：${reward.name}`, `-${reward.cost}`);
+      if (userState.points < item.cost) {
+        showToast(`積分不足！尚欠 ${item.cost - userState.points} points`);
+        return;
+      }
+
+      userState.points -= item.cost;
+      userState.redeemedIds.push(item.id);
       saveState();
-      refreshAll();
-      showToast(`🎉 成功兌換「${reward.name}」！`);
+      renderAll();
+      showToast(`🎉 成功兌換「${item.name}」！`);
+    }
+
+    function copyShareLink() {
+      const input = document.getElementById('share-url-box');
+      input.select();
+      input.setSelectionRange(0, 99999);
+      try { document.execCommand('copy'); } catch (e) {}
+
+      userState.points += 150;
+      saveState();
+      renderAll();
+      showToast('🧧 已複製分享連結！喜慶獎賞 +150 points');
+    }
+
+    function shareToFriends() {
+      const shareUrl = 'https://phonicsland.hk/?ref=LIAM88';
+      if (navigator.share) {
+        navigator.share({
+          title: 'Phonics Land 喜慶學習樂園',
+          text: '🧧 一齊玩 8 大英文拼音遊戲，點擊下載儲積分換 $200 獎賞！',
+          url: shareUrl
+        }).catch(() => {});
+      }
+      userState.points += 150;
+      saveState();
+      renderAll();
+      showToast('🧧 感謝分享給朋友！+150 points 已入帳');
+    }
+
+    function shareWhatsApp() {
+      userState.points += 150;
+      saveState();
+      renderAll();
+      showToast('🧧 WhatsApp 分享成功！+150 points 已入帳');
+      const msg = encodeURIComponent('🧧 推介你玩 Phonics Land 喜慶學習樂園！免費睇 8 大英文拼音遊戲介紹兼下載，邊學邊儲分換 $200 獎賞：https://phonicsland.hk/?ref=LIAM88');
+      window.open(`https://wa.me/?text=${msg}`, '_blank', 'noopener,noreferrer');
     }
 
     let toastTimer = null;
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      toast.classList.remove('hidden');
-      toast.classList.add('flex');
-
+    function showToast(text) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-text').textContent = text;
+      box.classList.remove('hidden');
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-      }, 3000);
+        box.classList.add('hidden');
+      }, 2800);
     }
 
-    function refreshAll() {
-      updatePointsUI();
-      renderGames();
-      renderRewards();
-      renderHistory();
-    }
-
-    // 初始化
     window.addEventListener('DOMContentLoaded', () => {
       loadState();
-      refreshAll();
+      renderAll();
       switchTab('home');
     });
   </script>
